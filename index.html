@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeAI Engine — Advanced ATS Parser</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <span class="logo-glow"></span>
+                <h2>ResumeAI<span class="brand-dot">.</span></h2>
+            </div>
+            <nav class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#metrics" class="nav-link">Metrics</a>
+                <button class="btn btn-secondary">Documentation</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="app-viewport">
+        <!-- Hero and Live Processing Interface -->
+        <section class="dashboard-hero">
+            <div class="hero-content">
+                <span class="badge-pill">Enterprise AI Engine v2.5</span>
+                <h1>Audit your resume with deep structural context.</h1>
+                <p>
+                    Identify optimization vulnerabilities, discover unmapped industry skill alignments, and adjust syntactic formatting structures against corporate ATS pipeline filters.
+                </p>
+
+                <!-- Professional Drag & Drop Dropzone Component -->
+                <div class="dropzone" id="dropzone">
+                    <input type="file" id="resumeUpload" accept=".pdf,.docx" class="hidden-input">
+                    <div class="dropzone-view" id="dropzoneView">
+                        <div class="icon-layer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        </div>
+                        <p class="main-prompt"><span class="highlight-text">Click to upload</span> or drag and drop</p>
+                        <p class="sub-prompt">PDF or DOCX documents up to 5MB</p>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" id="analyzeBtn" onclick="processAnalysisPipeline()">Run Diagnostic Analysis</button>
+            </div>
+
+            <!-- Scoring Dashboard Display Frame -->
+            <div class="panel-glass" id="metrics">
+                <div class="panel-header">
+                    <h3>ATS Structural Analysis</h3>
+                    <div class="status-indicator" id="engineStatus"><span class="status-dot"></span>Idle</div>
+                </div>
+                
+                <div class="radial-progress-container">
+                    <svg class="radial-ring-svg" viewBox="0 0 120 120">
+                        <circle class="ring-bg" cx="60" cy="60" r="54"></circle>
+                        <circle class="ring-progress" id="ringProgress" cx="60" cy="60" r="54"></circle>
+                    </svg>
+                    <div class="score-display" id="scoreDisplay">--</div>
+                </div>
+
+                <p class="panel-feedback" id="statusMessage">Upload your document vector file to begin live data stream extraction processing.</p>
+            </div>
+        </section>
+
+        <!-- Product Value Matrices -->
+        <section class="feature-matrix" id="features">
+            <div class="grid-card">
+                <div class="card-icon blue-glow"></div>
+                <h4>Semantic Vector Alignment</h4>
+                <p>Identifies exact semantic keyword matching across multi-tier industry cluster definitions.</p>
+            </div>
+            <div class="grid-card">
+                <div class="card-icon purple-glow"></div>
+                <h4>Heuristic Layout Parser</h4>
+                <p>Verifies reading order tracking paths to eliminate standard system extraction dropping anomalies.</p>
+            </div>
+            <div class="grid-card">
+                <div class="card-icon green-glow"></div>
+                <h4>Impact Metric Diagnostics</h4>
+                <p>Isolates passive declarative phrases and suggests objective value-oriented syntactic transformations.</p>
+            </div>
+        </section>
+
+        <!-- Dynamic Deep Audit Output Canvas -->
+        <section class="analysis-canvas hidden" id="analysisCanvas">
+            <div class="canvas-header">
+                <h2>AI Optimization Roadmap</h2>
+                <p>Actionable pipeline recommendations generated based on core structural parameters.</p>
+            </div>
+            <div class="suggestions-layout" id="suggestionsOutput"></div>
+        </section>
+
+        <!-- NEW ADVANCED FEATURE: The 100% Optimization Lab -->
+        <section class="rewrite-lab hidden" id="rewriteLab">
+            <div class="lab-header">
+                <span class="badge-pill variant-success">Interactive Feature</span>
+                <h2>Target 100% Score Optimization Lab</h2>
+                <p>The core logic has mapped critical gaps between your CV text and matching high-tier employer tracking filters. Resolve the nodes below to instantly simulate a flawless score.</p>
+            </div>
+
+            <div class="lab-grid">
+                <!-- Interactive Action Module -->
+                <div class="lab-workspace">
+                    <div class="workspace-tabs">
+                        <button class="tab-btn active" onclick="switchLabTab('metrics')">1. Core Metrics</button>
+                        <button class="tab-btn" onclick="switchLabTab('keywords')">2. Missing Keywords</button>
+                    </div>
+
+                    <div class="workspace-card">
+                        <!-- Tab Content: Metrics -->
+                        <div class="tab-panel" id="panel-metrics">
+                            <h5>Your Current Weak Bullet Point:</h5>
+                            <div class="cv-snippet-box">
+                                "Responsible for maintaining company servers, fixing bugs, and helping team members write features."
+                            </div>
+                            
+                            <h5>Optimized High-Impact AI Target Rewrite:</h5>
+                            <div class="cv-snippet-box optimized">
+                                "Architected continuous deployment pipeline and optimized cluster distribution parameters, reducing system latency by <span class="highlight-green">24%</span> and saving <span class="highlight-green">$42,000</span> annually."
+                            </div>
+                        </div>
+
+                        <!-- Tab Content: Keywords -->
+                        <div class="tab-panel hidden" id="panel-keywords">
+                            <h5>Target Industry Stack Keywords Missing:</h5>
+                            <p class="description-small">Your CV lacks semantic density in these modern required architecture fields:</p>
+                            <div class="keyword-pill-cloud">
+                                <span class="key-pill" id="pill-1">Cloud Native Engineering</span>
+                                <span class="key-pill" id="pill-2">CI/CD Automation Orchestration</span>
+                                <span class="key-pill" id="pill-3">Microservices Architecture</span>
+                                <span class="key-pill" id="pill-4">Data Analytics Pipeline</span>
+                            </div>
+                        </div>
+
+                        <div class="workspace-action-zone">
+                            <button class="btn btn-success" id="applyOptimizationsBtn" onclick="applyLabOptimizations()">Inject Recommendations & Target 100%</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Simulation Output Analytics Info -->
+                <div class="panel-glass simulation-feedback">
+                    <h4>Live Target Tracker</h4>
+                    <div class="simulation-metric">
+                        <div class="metric-row">
+                            <span>Current Readout State</span>
+                            <span id="sim-current-text">Awaiting Injection</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="labProgressBar"></div>
+                        </div>
+                    </div>
+                    <ul class="simulation-checklist">
+                        <li id="chk-1"><span class="check-bullet"></span> Quantifiable parameters injected</li>
+                        <li id="chk-2"><span class="check-bullet"></span> Keyword cloud matching density achieved</li>
+                        <li id="chk-3"><span class="check-bullet"></span> Layout reading order synchronized</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <script src="script.js"></script>
+</body>
+</html>
